@@ -15,10 +15,14 @@ inputs:
 outputs:
   status:
     description: '0 if left = right, 1 if left != right, otherwise trouble'
+    value: ${{ steps.run.outputs.status }}
 runs:
-  using: 'docker'
-  image: 'Dockerfile'
-  args:
-    - ${{ inputs.fail-on-diff }}
-    - ${{ inputs.left }}
-    - ${{ inputs.right }}
+  using: 'composite'
+  steps:
+    - id: run
+      shell: bash
+      env:
+        INPUT_LEFT: ${{ inputs.left }}
+        INPUT_RIGHT: ${{ inputs.right }}
+        INPUT_FAIL_ON_DIFF: ${{ inputs.fail-on-diff }}
+      run: '"$GITHUB_ACTION_PATH/entrypoint.sh"'

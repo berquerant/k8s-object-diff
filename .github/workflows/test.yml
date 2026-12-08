@@ -82,21 +82,6 @@ jobs:
 
           exit "$result"
 
-  build:
-    timeout-minutes: 5
-    permissions:
-      contents: read
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: "false"
-      - name: Set up Docker Buildx
-        uses: berquerant/reusable-workflows/actions/setup-buildx@v0.10.1
-      - name: Build container image
-        run: docker build -t k8s-object-diff .
-
   lint:
     timeout-minutes: 5
     permissions:
