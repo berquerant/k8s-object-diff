@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-readonly K8S_OBJECT_DIFF_GO_VERSION="0.13.1"
+readonly K8S_OBJECT_DIFF_GO_VERSION="0.23.0"
 
 os="$(uname -s)"
 arch="$(uname -m)"
@@ -9,19 +9,19 @@ arch="$(uname -m)"
 case "${os}:${arch}" in
   Linux:x86_64 | Linux:amd64)
     target="linux_amd64"
-    expected_sha256="918291591f1b29b6584effc0dd35ef1a3a120723346d21bee5fdcf80e0908e75"
+    expected_sha256="6fb8189a1bd8f30791138981a7715a72685150ed11f1219f663cb782d38fde29"
     ;;
   Linux:aarch64 | Linux:arm64)
     target="linux_arm64"
-    expected_sha256="986717db1bed8dc891f6ffb452e47c4027bef48f8472e0d90c8d4862767e5020"
+    expected_sha256="76f050a80ff6fb32c56025ad381d20dcdc69bd126eb24ba2c6f8775cd595ad63"
     ;;
   Darwin:x86_64)
     target="darwin_amd64"
-    expected_sha256="77bb972d54134cee058814eda8d212fcae068478f2770e690910504639ccd268"
+    expected_sha256="d09d66dade608ef7b76e5a3796bbbc3f2436761998cec6cb32a41c8797dc9bb0"
     ;;
   Darwin:arm64 | Darwin:aarch64)
     target="darwin_arm64"
-    expected_sha256="9439b6b6233a1abbcac6250f1876c0cdb179554e375f3b738b78ada23ae64645"
+    expected_sha256="7a3605f1b1ac29ab06b9207af387b17df984b39eb2d6ee59bf0a7adfba0b25f1"
     ;;
   *)
     echo "Unsupported platform: ${os}/${arch}" >&2
