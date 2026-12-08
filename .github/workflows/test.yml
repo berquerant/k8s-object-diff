@@ -93,4 +93,4 @@ jobs:
         with:
           persist-credentials: "false"
       - name: Run ShellCheck
-        uses: berquerant/reusable-workflows/actions/shellcheck@v0.10.1
+        uses: berquerant/reusable-workflows/actions/shellcheck@v0.10.2
