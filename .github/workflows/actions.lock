@@ -17,10 +17,3 @@ dependencies:
         commit: 'sha1-bc9ef0622de45b9321acbdf485d0b451ee111a06'
         owner_id: 41062858
         repo_id: 1467715772
-        uses:
-            - 'docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069'
-    'docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069':
-        ref: 'v4.4.1'
-        commit: 'sha1-f87e5991a6d7451dcb8d9637bfbc97413f497069'
-        owner_id: 5429470
-        repo_id: 288485773
